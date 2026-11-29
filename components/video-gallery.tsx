@@ -21,6 +21,31 @@ function Capa({ video }: { video: Video }) {
   </span>
 }
 
+function DownloadCelular({ video }: { video: Video }) {
+  const [pronto, setPronto] = useState(false)
+  const arquivo = new URL(video.src)
+  arquivo.pathname = arquivo.pathname.replace(/[^/]+$/, nome => 'celular/' + nome)
+  arquivo.searchParams.set('download', titulo(video).replaceAll('/', '-').replaceAll(':', '-') + '.mp4')
+  const url = arquivo.href
+  useEffect(() => {
+    const controle = new AbortController()
+    let timer: ReturnType<typeof setTimeout>
+    async function verificar() {
+      try {
+        const resposta = await fetch(url, { method: 'HEAD', cache: 'no-store', signal: controle.signal })
+        if (resposta.ok) { setPronto(true); return }
+      } catch { /* Repetir enquanto o player estiver aberto. */ }
+      if (!controle.signal.aborted) timer = setTimeout(verificar, 8000)
+    }
+    verificar()
+    return () => { controle.abort(); clearTimeout(timer) }
+  }, [url])
+  return <div className="flex justify-center p-2">{pronto
+    ? <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href={url} download>Baixar · 3840 × 1080</a>
+    : <span role="status" className="text-sm text-muted-foreground">Preparando download para celular…</span>}
+  </div>
+}
+
 export function VideoGallery({ videos }: { videos: Video[] }) {
   const [ativo, setAtivo] = useState<Video | null>(null)
 
@@ -76,7 +101,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
           onClick={() => setAtivo(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-card"
+            className="relative max-h-[95dvh] w-full max-w-4xl overflow-y-auto rounded-xl border border-border bg-card"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-border p-4">
@@ -96,6 +121,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
               key={ativo.id}
               src={ativo.src}
               controls
+              controlsList={ativo.campo === "campo-2" ? "nodownload" : undefined}
               autoPlay
               playsInline
               className="block max-h-[65dvh] w-full bg-black object-contain"
@@ -103,6 +129,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             <div className="flex justify-center bg-black py-1">
               <img src="/logo_olho_no_lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
             </div>
+            {ativo.campo === "campo-2" && <DownloadCelular key={ativo.id} video={ativo} />}
           </div>
         </div>
       )}
