@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import { Play, X } from "lucide-react"
 import type { Video } from "@/lib/videos"
 
@@ -38,21 +37,9 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             <button
               type="button"
               onClick={() => setAtivo(video)}
-              className="group flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex w-full items-center overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="relative block aspect-video overflow-hidden">
-                <Image
-                  src={video.poster || "/placeholder.svg"}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-110">
-                  <Play className="size-6 fill-current" aria-hidden="true" />
-                </span>
-              </span>
+              <Play className="ml-4 size-6 shrink-0 fill-current" aria-hidden="true" />
               <span className="flex flex-col gap-1 p-4">
                 <span className="font-display text-lg font-semibold uppercase leading-tight tracking-tight">
                   {video.titulo}
@@ -94,7 +81,6 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             <video
               key={ativo.id}
               src={ativo.src}
-              poster={ativo.poster}
               controls
               autoPlay
               playsInline
