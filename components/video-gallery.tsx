@@ -4,6 +4,23 @@ import { useEffect, useState } from "react"
 import { Play, X } from "lucide-react"
 import type { Video } from "@/lib/videos"
 
+function titulo(video: Video) {
+  const t = /\/gol-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})-/.exec(video.id)
+  if (t) return 'Lance ' + t[3] + '/' + t[2] + '/' + t[1] + ' ' + t[4] + ':' + t[5] + ':' + t[6]
+  if (!video.data) return 'Lance'
+  return 'Lance ' + new Date(video.data).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false }).replace(',', '')
+}
+
+function Capa({ video }: { video: Video }) {
+  const [usarVideo, setUsarVideo] = useState(false)
+  const nome = video.src.split('/').pop() || ''
+  const capa = video.src.slice(0, -nome.length) + 'capas/' + nome.replace(/\.mp4$/i, '.jpg')
+  return <span className="relative block aspect-video w-full bg-black">
+    {usarVideo ? <video src={video.src + '#t=0.001'} preload="metadata" muted playsInline aria-hidden="true" className="size-full object-contain" /> : <img src={capa} alt="" loading="lazy" onError={() => setUsarVideo(true)} className="size-full object-contain" />}
+    <Play aria-hidden="true" className="absolute bottom-2 left-2 size-8 rounded-full bg-black/65 p-2 fill-white text-white" />
+  </span>
+}
+
 export function VideoGallery({ videos }: { videos: Video[] }) {
   const [ativo, setAtivo] = useState<Video | null>(null)
 
@@ -37,15 +54,12 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             <button
               type="button"
               onClick={() => setAtivo(video)}
-              className="group flex w-full items-center overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="group flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <Play className="ml-4 size-6 shrink-0 fill-current" aria-hidden="true" />
+              <Capa video={video} />
               <span className="flex flex-col gap-1 p-4">
-                <span className="font-display text-lg font-semibold uppercase leading-tight tracking-tight">
-                  {video.titulo}
-                </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
-                  {video.descricao}
+                <span className="font-display text-lg font-semibold leading-tight tracking-tight">
+                  {titulo(video)}
                 </span>
               </span>
             </button>
@@ -57,7 +71,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={ativo.titulo}
+          aria-label={titulo(ativo)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           onClick={() => setAtivo(null)}
         >
@@ -66,8 +80,8 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-4 border-b border-border p-4">
-              <h2 className="font-display text-xl font-semibold uppercase tracking-tight">
-                {ativo.titulo}
+              <h2 className="font-display text-xl font-semibold tracking-tight">
+                {titulo(ativo)}
               </h2>
               <button
                 type="button"
@@ -86,9 +100,6 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
               playsInline
               className="aspect-video w-full bg-black"
             />
-            <p className="p-4 text-sm leading-relaxed text-muted-foreground">
-              {ativo.descricao}
-            </p>
           </div>
         </div>
       )}
