@@ -41,7 +41,7 @@ function DownloadCelular({ video }: { video: Video }) {
     return () => { controle.abort(); clearTimeout(timer) }
   }, [url])
   return <div className="flex justify-center p-2">{pronto
-    ? <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href={url} download>Baixar · 3840 × 1080</a>
+    ? <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href={url} download>Baixar lance</a>
     : <span role="status" className="text-sm text-muted-foreground">Preparando download para celular…</span>}
   </div>
 }
