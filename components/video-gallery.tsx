@@ -98,8 +98,11 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
               controls
               autoPlay
               playsInline
-              className="aspect-video w-full bg-black"
+              className="block max-h-[65dvh] w-full bg-black object-contain"
             />
+            <div className="flex justify-center bg-black py-1">
+              <img src="/logo_olho_no_lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
+            </div>
           </div>
         </div>
       )}
