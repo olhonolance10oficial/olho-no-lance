@@ -1,8 +1,16 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Play, X } from "lucide-react"
+import { CalendarDays, Play, X } from "lucide-react"
 import type { Video } from "@/lib/videos"
+
+const diaEmBrasilia = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' })
+function diaDoLance(video: Video) {
+  const data = /\/gol-(\d{4})(\d{2})(\d{2})-\d{6}-/.exec(video.id)
+  if (data) return [data[1], data[2], data[3]].join('-')
+  const instante = Date.parse(video.data)
+  return Number.isFinite(instante) ? diaEmBrasilia.format(instante) : ''
+}
 
 function titulo(video: Video) {
   const t = /\/gol-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})-/.exec(video.id)
@@ -49,6 +57,9 @@ function DownloadCelular({ video }: { video: Video }) {
 export function VideoGallery({ videos }: { videos: Video[] }) {
   const [ativo, setAtivo] = useState<Video | null>(null)
 
+  const [dia, setDia] = useState('')
+  const resultados = dia ? videos.filter(video => diaDoLance(video) === dia) : videos
+
   // Fecha o player com a tecla Esc e bloqueia o scroll do fundo.
   useEffect(() => {
     if (!ativo) return
@@ -63,18 +74,20 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
     }
   }, [ativo])
 
-  if (videos.length === 0) {
-    return (
-      <p className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground">
-        Nenhum vídeo disponível neste campo ainda.
-      </p>
-    )
-  }
-
   return (
     <>
+      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+        <label htmlFor="dia-do-lance" className="flex items-center gap-2 font-display text-lg uppercase tracking-wide">
+          <CalendarDays aria-hidden="true" className="size-5 text-primary" /> Buscar por data
+        </label>
+        <input id="dia-do-lance" type="date" value={dia} onChange={event => setDia(event.target.value)} className="min-h-11 rounded-md border border-border bg-background px-3 text-foreground [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-primary" />
+        {dia && <button type="button" onClick={() => setDia('')} className="min-h-11 rounded-md px-3 text-sm font-medium hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Limpar filtro</button>}
+      </div>
+      {resultados.length === 0 && <p role="status" className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground">
+        {dia ? 'Nenhum lance nesta data.' : 'Nenhum vídeo disponível neste campo ainda.'}
+      </p>}
       <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {videos.map((video) => (
+        {resultados.map((video) => (
           <li key={video.id}>
             <button
               type="button"
