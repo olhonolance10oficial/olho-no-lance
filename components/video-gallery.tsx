@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
 import { CalendarDays, Play, X } from "lucide-react"
 import type { Video } from "@/lib/videos"
 
@@ -38,6 +39,21 @@ function DownloadCelular({ video }: { video: Video }) {
 }
 
 export function VideoGallery({ videos }: { videos: Video[] }) {
+  const router = useRouter()
+  useEffect(() => {
+    function atualizarGaleria() {
+      if (document.visibilityState === "visible" && navigator.onLine) router.refresh()
+    }
+    const timer = window.setInterval(atualizarGaleria, 15000)
+    document.addEventListener("visibilitychange", atualizarGaleria)
+    window.addEventListener("online", atualizarGaleria)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener("visibilitychange", atualizarGaleria)
+      window.removeEventListener("online", atualizarGaleria)
+    }
+  }, [router])
+
   const [ativo, setAtivo] = useState<Video | null>(null)
 
   const [dia, setDia] = useState('')
