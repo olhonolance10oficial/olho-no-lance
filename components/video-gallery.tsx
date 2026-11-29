@@ -30,27 +30,10 @@ function Capa({ video }: { video: Video }) {
 }
 
 function DownloadCelular({ video }: { video: Video }) {
-  const [pronto, setPronto] = useState(false)
   const arquivo = new URL(video.src)
-  arquivo.pathname = arquivo.pathname.replace(/[^/]+$/, nome => 'celular/' + (/\.mp4$/i.test(nome) ? nome : nome + '.mp4'))
-  arquivo.searchParams.set('download', titulo(video).replaceAll('/', '-').replaceAll(':', '-') + '.mp4')
-  const url = arquivo.href
-  useEffect(() => {
-    const controle = new AbortController()
-    let timer: ReturnType<typeof setTimeout>
-    async function verificar() {
-      try {
-        const resposta = await fetch(url, { method: 'HEAD', cache: 'no-store', signal: controle.signal })
-        if (resposta.ok) { setPronto(true); return }
-      } catch { /* Repetir enquanto o player estiver aberto. */ }
-      if (!controle.signal.aborted) timer = setTimeout(verificar, 8000)
-    }
-    verificar()
-    return () => { controle.abort(); clearTimeout(timer) }
-  }, [url])
-  return <div className="flex justify-center p-2">{pronto
-    ? <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href={url} download>Baixar lance</a>
-    : <span role="status" className="text-sm text-muted-foreground">Preparando download para celular…</span>}
+  arquivo.pathname = arquivo.pathname.replace(/[^/]+$/, nome => 'celular/' + nome)
+  return <div className="flex justify-center p-2">
+    <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href={arquivo.href} download>Baixar lance</a>
   </div>
 }
 
