@@ -25,7 +25,13 @@ export async function getVideosByCampo(campo: CampoId): Promise<Video[]> {
   const resposta = await fetch(base + "/" + campo + "/index.json", {next: {revalidate: 30}})
   if (!resposta.ok) throw new Error("Falha ao carregar os replays de " + campo)
   const nomes: string[] = await resposta.json()
-  return nomes.map(nome => {
+  const limite = Date.now() - 10 * 24 * 60 * 60 * 1000
+  return nomes.filter(nome => {
+    const t = /^gol-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})-/.exec(nome)
+    if (!t) return true
+    const instante = Date.parse(t[1] + "-" + t[2] + "-" + t[3] + "T" + t[4] + ":" + t[5] + ":" + t[6] + "-03:00")
+    return instante > limite
+  }).map(nome => {
     const pasta = base + "/" + campo + "/"
     return {
       id: campo + "/" + nome, campo, titulo: nome, descricao: "", data: "",
