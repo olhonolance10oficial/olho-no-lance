@@ -24,7 +24,7 @@ function Capa({ video }: { video: Video }) {
 function DownloadCelular({ video }: { video: Video }) {
   const [pronto, setPronto] = useState(false)
   const arquivo = new URL(video.src)
-  arquivo.pathname = arquivo.pathname.replace(/[^/]+$/, nome => 'celular/' + nome)
+  arquivo.pathname = arquivo.pathname.replace(/[^/]+$/, nome => 'celular/' + (/\.mp4$/i.test(nome) ? nome : nome + '.mp4'))
   arquivo.searchParams.set('download', titulo(video).replaceAll('/', '-').replaceAll(':', '-') + '.mp4')
   const url = arquivo.href
   useEffect(() => {
@@ -121,7 +121,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
               key={ativo.id}
               src={ativo.src}
               controls
-              controlsList={ativo.campo === "campo-2" ? "nodownload" : undefined}
+              controlsList="nodownload"
               autoPlay
               playsInline
               className="block max-h-[65dvh] w-full bg-black object-contain"
@@ -129,7 +129,7 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
             <div className="flex justify-center bg-black py-1">
               <img src="/logo_olho_no_lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
             </div>
-            {ativo.campo === "campo-2" && <DownloadCelular key={ativo.id} video={ativo} />}
+            <DownloadCelular key={ativo.id} video={ativo} />
           </div>
         </div>
       )}
