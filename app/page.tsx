@@ -21,7 +21,7 @@ export default function HomePage() {
 
       <header className="flex w-full items-center justify-between gap-3 px-2 py-3 sm:px-6">
         <SiteLogo className="shrink-0 [&_img]:h-16 sm:[&_img]:h-20" />
-        <img src="/contato-whatsapp.png" alt="Fale conosco pelo WhatsApp" className="h-auto w-[58%] max-w-72 object-contain" />
+        <img src="/contato-whatsapp.webp" fetchPriority="high" alt="Fale conosco pelo WhatsApp" className="h-auto w-[58%] max-w-72 object-contain" />
       </header>
       <Esteira />
 
@@ -77,4 +77,5 @@ export default function HomePage() {
     </main>
   )
 }
+
 
