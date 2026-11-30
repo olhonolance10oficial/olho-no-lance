@@ -28,7 +28,7 @@ export default async function CampoPage({
   const info = CAMPOS[campo]
 
   return (
-    <main className="min-h-dvh">
+    <main className="flex-1">
       <header className="border-b border-border">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5">
           <SiteLogo className="text-base" />

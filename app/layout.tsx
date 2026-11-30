@@ -1,3 +1,4 @@
+import { Rodape } from "@/components/rodape"
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist } from 'next/font/google'
@@ -51,8 +52,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`dark ${geistSans.variable} ${oswald.variable} bg-background`}>
-      <body className="font-sans antialiased">
+      <body className="flex min-h-dvh flex-col font-sans antialiased">
         {children}
+        <Rodape />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

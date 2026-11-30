@@ -26,7 +26,7 @@ async function BannerContato() {
 
 export default function HomePage() {
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-hidden">
+    <main className="relative flex flex-1 flex-col overflow-hidden">
       {/* Faixas de campo ao fundo */}
       <div
         aria-hidden="true"
@@ -89,9 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="mx-auto w-full max-w-6xl px-5 py-6 text-center text-xs text-muted-foreground">
-        {"OLHO NO LANCE — todos os lances, num só lugar."}
-      </footer>
+
     </main>
   )
 }
