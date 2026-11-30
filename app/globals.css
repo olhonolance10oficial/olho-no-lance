@@ -163,3 +163,13 @@
     @apply bg-background text-foreground;
   }
 }
+.esteira { overflow: hidden; width: 100%; margin: 0 auto 1rem; }
+.esteira-trilho { display: flex; width: max-content; animation: passar-anuncios 30s linear infinite; }
+.esteira-grupo { display: flex; min-width: 100vw; align-items: center; justify-content: space-around; }
+.esteira-grupo img { width: clamp(8rem, 13vw, 12rem); height: 3.5rem; padding: .35rem 1rem; object-fit: contain; }
+@keyframes passar-anuncios { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .esteira-trilho { animation: none; width: 100%; }
+  .esteira-grupo { min-width: 0; flex: 1; flex-wrap: wrap; }
+  .esteira-grupo[aria-hidden="true"] { display: none; }
+}
