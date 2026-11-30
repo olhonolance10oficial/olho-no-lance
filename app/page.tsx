@@ -6,6 +6,24 @@ import { CAMPOS, type CampoId } from "@/lib/videos"
 
 const campos: CampoId[] = ["campo-1", "campo-2"]
 
+async function BannerContato() {
+  const imagem = <img src="/contato-whatsapp.webp" fetchPriority="high" alt="Fale conosco pelo WhatsApp" className="h-auto w-full object-contain" />
+  const tamanho = "block w-[46.4%] max-w-[14.4rem]"
+  try {
+    const resposta = await fetch("https://pub-ebe8f2e68b96481385ce61f655e1c903.r2.dev/central/contato/whatsapp.json", {next:{revalidate:30}})
+    if (resposta.ok) {
+      const {link} = await resposta.json()
+      if (link) {
+        const url = new URL(link)
+        const hosts = ["wa.me","api.whatsapp.com","web.whatsapp.com","chat.whatsapp.com","whatsapp.com","www.whatsapp.com"]
+        if (url.protocol==="https:" && hosts.includes(url.host) && !url.username && !url.password)
+          return <a className={tamanho} href={url.href} target="_blank" rel="noopener noreferrer">{imagem}</a>
+      }
+    }
+  } catch { /* Mantém o banner visível se a configuração estiver indisponível. */ }
+  return <span className={tamanho}>{imagem}</span>
+}
+
 export default function HomePage() {
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden">
@@ -21,7 +39,7 @@ export default function HomePage() {
 
       <header className="flex w-full items-center justify-between gap-3 px-2 py-3 sm:px-6">
         <SiteLogo className="shrink-0 [&_img]:h-16 sm:[&_img]:h-20" />
-        <img src="/contato-whatsapp.webp" fetchPriority="high" alt="Fale conosco pelo WhatsApp" className="h-auto w-[46.4%] max-w-[14.4rem] object-contain" />
+        <BannerContato />
       </header>
       <Esteira />
 
