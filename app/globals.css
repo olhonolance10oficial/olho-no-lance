@@ -168,8 +168,8 @@
 .esteira-grupo { display: flex; min-width: 100vw; align-items: center; justify-content: space-around; }
 .esteira-grupo img { width: clamp(8rem, 13vw, 12rem); height: 3.5rem; padding: .35rem 1rem; object-fit: contain; }
 @keyframes passar-anuncios { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .esteira-trilho { animation: none; width: 100%; }
-  .esteira-grupo { min-width: 0; flex: 1; flex-wrap: wrap; }
-  .esteira-grupo[aria-hidden="true"] { display: none; }
-}
+ .esteira { position: relative; }
+.esteira-grupo { flex: none; flex-wrap: nowrap; }
+.esteira-grupo img { flex: none; }
+.esteira-pausa { position: absolute; right: .35rem; bottom: 0; border-radius: 50%; background: #171717; color: white; width: 2rem; height: 2rem; cursor: pointer; }
+.esteira[data-pausada="true"] .esteira-trilho { animation-play-state: paused; }
