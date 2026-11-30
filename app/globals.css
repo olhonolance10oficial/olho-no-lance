@@ -171,5 +171,3 @@
  .esteira { position: relative; }
 .esteira-grupo { flex: none; flex-wrap: nowrap; }
 .esteira-grupo img { flex: none; }
-.esteira-pausa { position: absolute; right: .35rem; bottom: 0; border-radius: 50%; background: #171717; color: white; width: 2rem; height: 2rem; cursor: pointer; }
-.esteira[data-pausada="true"] .esteira-trilho { animation-play-state: paused; }
