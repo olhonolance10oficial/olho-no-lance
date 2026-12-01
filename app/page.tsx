@@ -38,7 +38,7 @@ export default function HomePage() {
       />
 
       <header className="flex w-full items-center justify-between gap-3 px-2 py-3 sm:px-6">
-        <SiteLogo className="shrink-0 [&_img]:h-16 sm:[&_img]:h-20" />
+        <SiteLogo className="shrink-0" />
         <BannerContato />
       </header>
       <Esteira />
