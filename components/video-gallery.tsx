@@ -38,11 +38,16 @@ function DownloadCelular({ video }: { video: Video }) {
   </div>
 }
 
-type Marca = {src: string; href?: string} | null
+type Marca = {src: string; href?: string; lado: string} | null
 function Patrocinador({marca}: {marca?: Marca}) {
   if (!marca) return <span />
   const logo = <img src={marca.src} alt={marca.href ? "Patrocinador: "+new URL(marca.href).hostname : "Patrocinador do campo"} className="mx-auto max-h-[min(9vw,68px)] max-w-full object-contain" />
   return marca.href ? <a href={marca.href} target="_blank" rel="sponsored noopener noreferrer">{logo}</a> : logo
+}
+function MarcasDoLado({marcas, lado}: {marcas: Marca[]; lado: string}) {
+  return <div className="flex min-w-0 items-center gap-2 overflow-x-auto">
+    {marcas.map((marca,i) => marca?.lado === lado && <div key={i} className="mx-auto w-24 max-w-full shrink-0"><Patrocinador marca={marca} /></div>)}
+  </div>
 }
 export function VideoGallery({ videos, marcas }: { videos: Video[]; marcas: Marca[] }) {
   const router = useRouter()
@@ -145,9 +150,9 @@ export function VideoGallery({ videos, marcas }: { videos: Video[]; marcas: Marc
               className="block max-h-[65dvh] w-full bg-black object-contain"
             />
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 bg-black px-3 py-1">
-              <Patrocinador marca={marcas[0]} />
+              <MarcasDoLado marcas={marcas} lado="esquerda" />
               <img src="/mascote-olho-no-lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
-              <Patrocinador marca={marcas[1]} />
+              <MarcasDoLado marcas={marcas} lado="direita" />
             </div>
             <DownloadCelular key={ativo.id} video={ativo} />
           </div>

@@ -29,13 +29,13 @@ export default async function CampoPage({
     .then(async response => {
       if (!response.ok) return []
       const config = await response.json()
-      return [0,1].map(i => {
-        const logo = config.logos?.[i]
+      if (!Array.isArray(config.logos)) return []
+      return config.logos.map((logo: unknown, i: number) => {
         if (typeof logo !== "string" || !/^[a-f0-9]{64}\.png$/.test(logo)) return null
         const link = config.links?.[i]
         const url = typeof link === "string" && URL.canParse(link) ? new URL(link) : null
         const href = url && ["http:","https:"].includes(url.protocol) && !url.username && !url.password ? url.href : undefined
-        return {src:base+logo,href}
+        return {src:base+logo,href,lado:config.lados?.[i] ?? (i === 0 ? "esquerda" : "direita")}
       })
     }).catch(() => [])
   const [videos, marcas] = await Promise.all([getVideosByCampo(campo), sponsors])
