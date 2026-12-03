@@ -24,7 +24,21 @@ export default async function CampoPage({
     notFound()
   }
 
-  const videos = await getVideosByCampo(campo)
+  const base = `https://pub-ebe8f2e68b96481385ce61f655e1c903.r2.dev/central/player/${campo}/`
+  const sponsors = fetch(base+"config.json", {next:{revalidate:30}})
+    .then(async response => {
+      if (!response.ok) return []
+      const config = await response.json()
+      return [0,1].map(i => {
+        const logo = config.logos?.[i]
+        if (typeof logo !== "string" || !/^[a-f0-9]{64}\.png$/.test(logo)) return null
+        const link = config.links?.[i]
+        const url = typeof link === "string" && URL.canParse(link) ? new URL(link) : null
+        const href = url && ["http:","https:"].includes(url.protocol) && !url.username && !url.password ? url.href : undefined
+        return {src:base+logo,href}
+      })
+    }).catch(() => [])
+  const [videos, marcas] = await Promise.all([getVideosByCampo(campo), sponsors])
   const info = CAMPOS[campo]
 
   return (
@@ -57,7 +71,7 @@ export default async function CampoPage({
           </span>
         </div>
 
-        <VideoGallery videos={videos} />
+        <VideoGallery videos={videos} marcas={marcas} />
       </section>
     </main>
   )

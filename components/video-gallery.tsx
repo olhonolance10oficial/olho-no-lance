@@ -38,7 +38,13 @@ function DownloadCelular({ video }: { video: Video }) {
   </div>
 }
 
-export function VideoGallery({ videos }: { videos: Video[] }) {
+type Marca = {src: string; href?: string} | null
+function Patrocinador({marca}: {marca?: Marca}) {
+  if (!marca) return <span />
+  const logo = <img src={marca.src} alt={marca.href ? "Patrocinador: "+new URL(marca.href).hostname : "Patrocinador do campo"} className="mx-auto max-h-[min(9vw,68px)] max-w-full object-contain" />
+  return marca.href ? <a href={marca.href} target="_blank" rel="sponsored noopener noreferrer">{logo}</a> : logo
+}
+export function VideoGallery({ videos, marcas }: { videos: Video[]; marcas: Marca[] }) {
   const router = useRouter()
   useEffect(() => {
     function atualizarGaleria() {
@@ -138,8 +144,10 @@ export function VideoGallery({ videos }: { videos: Video[] }) {
               playsInline
               className="block max-h-[65dvh] w-full bg-black object-contain"
             />
-            <div className="flex justify-center bg-black py-1">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 bg-black px-3 py-1">
+              <Patrocinador marca={marcas[0]} />
               <img src="/logo_olho_no_lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
+              <Patrocinador marca={marcas[1]} />
             </div>
             <DownloadCelular key={ativo.id} video={ativo} />
           </div>
