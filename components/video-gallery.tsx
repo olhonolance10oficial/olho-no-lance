@@ -146,7 +146,7 @@ export function VideoGallery({ videos, marcas }: { videos: Video[]; marcas: Marc
             />
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 bg-black px-3 py-1">
               <Patrocinador marca={marcas[0]} />
-              <img src="/logo_olho_no_lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
+              <img src="/mascote-olho-no-lance.png" alt="Olho no Lance" className="h-[clamp(48px,9vw,88px)] w-auto max-h-[12dvh] object-contain" />
               <Patrocinador marca={marcas[1]} />
             </div>
             <DownloadCelular key={ativo.id} video={ativo} />

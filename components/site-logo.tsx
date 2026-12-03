@@ -8,7 +8,7 @@ export function SiteLogo({ className = "" }: { className?: string }) {
       aria-label="OLHO NO LANCE - página inicial"
     >
       <img
-        src="/logo_olho_no_lance.png"
+        src="/mascote-olho-no-lance.png"
         alt="Olho no Lance"
         className="h-16 w-auto object-contain sm:h-20"
       />

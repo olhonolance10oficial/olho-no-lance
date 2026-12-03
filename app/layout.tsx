@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: 'OLHO NO LANCE',
     images: [
       {
-        url: '/logo_olho_no_lance.png',
+        url: '/mascote-olho-no-lance.png',
         width: 512,
         height: 512,
         alt: 'Olho no Lance',
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: '/logo_olho_no_lance.png',
-    apple: '/logo_olho_no_lance.png',
+    icon: '/mascote-olho-no-lance.png',
+    apple: '/mascote-olho-no-lance.png',
   },
 }
 
